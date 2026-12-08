@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RX TEAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070a;--bg2:#0a1117;--line:#17333c;--cy:#2ad4de;--st:#e3e9ec;--mut:#8ea3ab;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{font-family:Tajawal,sans-serif;color:var(--st);background:conic-gradient(#091016 25%,var(--bg) 0 50%,#091016 0 75%,var(--bg) 0) 0 0/6px 6px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;inset-inline:0;z-index:20;height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:12px;background:rgba(4,7,10,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .sp{flex:1}
+.burger{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--cy);border-radius:2px;transition:.25s}
+.burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.x span:nth-child(2){opacity:0}.burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.logo{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:26px;direction:ltr;display:flex;align-items:center;gap:8px}
+.logo img{height:38px;width:auto;border-radius:6px}
+.logo b{background:linear-gradient(180deg,#fff,#9aa7ad);-webkit-background-clip:text;color:transparent}
+.logo i{color:var(--cy);text-shadow:0 0 14px var(--cy)}
+.ov{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.6);display:none}
+.ov.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:290px;max-width:85vw;z-index:30;background:var(--bg2);border-inline-start:1px solid var(--cy);padding:calc(20px + env(safe-area-inset-top,0px)) 14px 20px;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;gap:6px;overflow:auto;box-shadow:-10px 0 40px rgba(42,212,222,.15)}
+.drawer.open{transform:none}
+.drawer h4{color:var(--mut);padding:0 12px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.drawer a{padding:11px 14px;border-radius:10px;font-weight:700;transition:.2s}
+.drawer a:hover,.drawer a.on{background:rgba(42,212,222,.14);color:var(--cy)}
+.btn{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--cy);background:transparent;color:var(--cy);padding:8px 18px;border-radius:8px;transition:.2s}
+.btn:hover,.btn.fill{background:var(--cy);color:#02181b;box-shadow:0 0 20px rgba(42,212,222,.45)}
+.btn.red{border-color:#e5484d;color:#e5484d}.btn.red:hover{background:#e5484d;color:#fff;box-shadow:none}
+.btn.sm{padding:4px 10px}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:110px 20px 60px;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.hero::before{content:"";position:absolute;inset:-50%;background:linear-gradient(rgba(42,212,222,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(42,212,222,.07) 1px,transparent 1px);background-size:56px 56px;transform:perspective(500px) rotateX(60deg);animation:grid 6s linear infinite;mask-image:radial-gradient(circle,#000 20%,transparent 65%)}
+@keyframes grid{to{background-position:0 56px}}
+.hero::after{content:"";position:absolute;width:520px;height:520px;max-width:90vw;border-radius:50%;background:radial-gradient(circle,rgba(42,212,222,.25),transparent 65%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+.hero>div{position:relative;z-index:2}
+.big{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;font-size:clamp(80px,22vw,220px);line-height:1;direction:ltr}
+.big b{background:linear-gradient(110deg,#8a979d 20%,#fff 45%,#8a979d 70%);background-size:200%;-webkit-background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.big i{color:var(--cy);text-shadow:0 0 40px var(--cy);animation:flick 5s infinite}
+.biglogo{max-width:min(420px,80vw);max-height:260px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(42,212,222,.4))}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}98%{opacity:.5}}
+.team{letter-spacing:.9em;font-weight:900;font-size:22px;margin:-6px 0 22px;padding-inline-start:.9em}
+.hero p{color:var(--mut);max-width:520px;margin:0 auto 26px;font-size:18px}
+section{max-width:1100px;margin:auto;padding:96px 20px 60px;animation:in .45s}
+.home{padding-top:50px}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h2{font-size:34px;font-weight:900;margin-bottom:28px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--cy),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,var(--bg2),#070c10);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;transition:.25s;display:block}
+.card:hover{border-color:var(--cy);transform:translateY(-5px);box-shadow:0 8px 30px rgba(42,212,222,.15)}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#0d1b22;display:grid;place-items:center;font:900 54px 'Exo 2';color:var(--cy)}
+.card h3{font-size:19px}.card small,.mut{color:var(--mut)}
+.tag{display:inline-block;background:rgba(42,212,222,.14);color:var(--cy);padding:2px 12px;border-radius:99px;font-size:14px;margin-top:6px}
+.about{font-size:18px;max-width:780px}.about iframe,.about img{max-width:100%}
+.banner{width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-bottom:22px;border:1px solid var(--line)}
+.bar{height:10px;background:#0d1b22;border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e8fa0,var(--cy));box-shadow:0 0 12px var(--cy);border-radius:9px}
+.tour{text-align:right}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:inherit;font-weight:700;cursor:pointer;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--mut)}
+.tabs button.on{border-color:var(--cy);color:var(--cy);background:rgba(42,212,222,.1)}
+.form{display:grid;gap:12px;max-width:460px}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#071016;color:var(--st)}
+input[type=checkbox]{width:22px;height:22px}input[type=color]{padding:2px;height:40px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+textarea{min-height:90px;resize:vertical}
+.pad{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+footer{text-align:center;color:var(--mut);padding:30px 20px 50px;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.box{background:var(--bg2);border:1px solid var(--cy);border-radius:16px;padding:26px;width:100%;max-width:380px;display:grid;gap:12px;box-shadow:0 0 50px rgba(42,212,222,.25)}
+#admin{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;grid-template-columns:210px 1fr;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#admin.open{display:grid}
+#side{background:var(--bg2);border-inline-end:1px solid var(--line);padding:14px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+#side button{font:inherit;text-align:start;cursor:pointer;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:var(--mut)}
+#side button.on,#side button:hover{background:rgba(42,212,222,.14);color:var(--cy)}
+#pane{overflow:auto;padding:22px;display:grid;gap:14px;align-content:start}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;align-items:end}
+.row label{font-size:13px;color:var(--mut);display:grid;gap:4px;align-content:start}
+.row .wide{grid-column:1/-1}
+.row .pv{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.acts{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:99;background:var(--cy);color:#02181b;font-weight:700;padding:10px 22px;border-radius:99px;display:none}
+@media(max-width:720px){.team{letter-spacing:.5em}#admin{grid-template-columns:1fr;grid-template-rows:auto 1fr}#side{flex-direction:row;overflow-x:auto;border:0;border-bottom:1px solid var(--line)}#side button{white-space:nowrap}h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  <a class="logo" id="hlogo" href="#home"></a>
+  <div class="sp"></div>
+  <button class="btn" id="loginBtn">تسجيل دخول</button>
+</header>
+<div class="ov" id="ov"></div>
+<nav class="drawer" id="drawer"></nav>
+<main id="main"></main>
+<footer id="foot"></footer>
+
+<div class="modal" id="loginM"><div class="box">
+  <h3>تسجيل دخول الإدارة</h3>
+  <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+  <input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+  <button class="btn fill" id="doLogin">دخول</button>
+  <button class="btn" id="closeLogin">إلغاء</button>
+</div></div>
+<div id="admin"><div id="side"></div><div id="pane"></div></div>
+<div id="toast"></div>
+
+<script>
+const K='rx_site_v2';
+const TY={text:'صفحة نصية',lead:'الإدارة العليا',tours:'البطولات',games:'الأقسام (الألعاب)',players:'اللاعبين',apply:'التقديم',partners:'الشركاء',store:'المتجر'};
+const pg=(id,label,type,body='')=>({id,label,type,show:true,body,img:''});
+const def={
+ set:{name:'RX TEAM',tag:'فريق رياضات إلكترونية يلعب بروح التحدي ويصنع الانتصارات.',logo:'',bg:'',color:'#2ad4de',foot:'© RX TEAM — جميع الحقوق محفوظة'},
+ nav:[pg('about','عن النادي','text','<p>RX TEAM نادي رياضات إلكترونية يجمع لاعبين في Rocket League وMinecraft وValorant وFortnite وMobile Legends. عدّل هذا النص من لوحة الإدارة.</p>'),pg('lead','الادارة العليا','lead'),pg('tours','البطولات','tours'),pg('games','الاقسام','games'),pg('players','اللاعبين','players'),pg('apply','التقديم','apply'),pg('partners','الشركاء','partners'),pg('store','المتجر','store')],
+ lead:[],tours:[],games:['Rocket League','Minecraft','Valorant','Fortnite','Mobile Legends'].map(name=>({name,formation:'',img:''})),
+ players:[],apply:{open:true,note:''},apps:[],partners:[],store:[],
+ accounts:[{email:'mohammedceo@gmail.com',pass:'aass123aass'}]
+};
+let D;try{D=JSON.parse(localStorage.getItem(K))}catch(x){}
+D=D||JSON.parse(JSON.stringify(def));
+let admin=false,cg=0,tab='nav';
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(x){toast('المساحة ممتلئة، استخدم صورًا أصغر')}};
+function toast(t){const o=$('#toast');o.textContent=t;o.style.display='block';clearTimeout(o._t);o._t=setTimeout(()=>o.style.display='none',2400)}
+const av=(s,n)=>s?`<img src="${e(s)}" alt="">`:`<span class="ph">${e((n||'?')[0])}</span>`;
+const empty=t=>`<p class="mut">${t}</p>`;
+const grid=(a,f,min)=>`<div class="grid"${min?` style="grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr))"`:''}>${a.map(f).join('')}</div>`;
+
+const R={
+ text:p=>`<div class="about">${p.body||''}</div>`,
+ lead:()=>D.lead.length?grid(D.lead,l=>`<div class="card">${av(l.img,l.name)}<h3>${e(l.name)}</h3><span class="tag">${e(l.role)}</span>${l.bio?`<p class="mut">${e(l.bio)}</p>`:''}</div>`):empty('لم تتم إضافة أعضاء الإدارة بعد.'),
+ tours:()=>D.tours.length?grid(D.tours,t=>{const w=+t.wins||0,n=+t.need||1,p=Math.min(100,w/n*100);return `<div class="card tour">${t.img?`<img src="${e(t.img)}" alt="" style="aspect-ratio:16/9">`:''}<h3>${e(t.name)}</h3><small>${e(t.goal)}</small><div class="bar"><i style="width:${p}%"></i></div><span class="tag">${w} / ${n} انتصار</span>${w>=n?' <span class="tag">تحقق الهدف</span>':''}</div>`},290):empty('لا توجد بطولات حاليًا.'),
+ games:()=>{if(!D.games.length)return empty('لا توجد أقسام.');const g=D.games[cg]||D.games[0];const r=D.players.filter(p=>p.game===g.name);return `<div class="tabs">${D.games.map((x,i)=>`<button data-g="${i}" class="${x===g?'on':''}">${e(x.name)}</button>`).join('')}</div><div class="pad">${g.img?`<img class="banner" src="${e(g.img)}" alt="">`:''}<h3>تشكيلة ${e(g.name)}</h3><p class="mut" style="white-space:pre-line;margin:6px 0 16px">${e(g.formation)||'لم يتم تحديد التشكيلة بعد.'}</p>${r.length?grid(r,p=>`<div class="card">${av(p.img,p.name)}<h3>${e(p.name)}</h3><span class="tag">${e(p.rank)}</span></div>`):empty('الروستر فارغ.')}</div>`},
+ players:()=>D.players.length?grid(D.players,p=>`<div class="card">${av(p.img,p.name)}<h3>${e(p.name)}</h3><small>${e(p.game)}</small><br><span class="tag">${e(p.rank)}</span></div>`):empty('لم تتم إضافة لاعبين بعد.'),
+ apply:()=>D.apply.open?`<div class="form"><p class="mut">${e(D.apply.note)||'باب التقديم مفتوح. عبّئ البيانات وسنتواصل معك.'}</p><input id="a1" placeholder="الاسم"><input id="a2" placeholder="حساب ديسكورد"><select id="a3">${D.games.map(g=>`<option>${e(g.name)}</option>`).join('')}</select><input id="a4" placeholder="رانكك الحالي"><button class="btn fill" id="sendApp">إرسال الطلب</button></div>`:`<div class="pad"><h3>التقديم مغلق حاليًا</h3><p class="mut">سيتم الإعلان عند فتح باب التقديم.</p></div>`,
+ partners:()=>D.partners.length?grid(D.partners,p=>`<a class="card" ${p.url?`href="${e(p.url)}" target="_blank" rel="noopener"`:''}>${av(p.img,p.name)}<h3>${e(p.name)}</h3></a>`):empty('لا يوجد شركاء حاليًا.'),
+ store:()=>D.store.length?grid(D.store,s=>`<div class="card">${av(s.img,s.name)}<h3>${e(s.name)}</h3>${s.desc?`<small>${e(s.desc)}</small><br>`:''}<b style="color:var(--cy)">${e(s.price)}</b><br><small>الدفع: ${e(s.pay)}</small></div>`):empty('المتجر فارغ حاليًا.')
+};
+
+function render(){
+ const S=D.set,r=(location.hash||'#home').slice(1),pages=D.nav.filter(n=>n.show);
+ document.documentElement.style.setProperty('--cy',S.color||'#2ad4de');
+ document.title=S.name;
+ $('#hlogo').innerHTML=S.logo?`<img src="${e(S.logo)}" alt="${e(S.name)}">`:'<b>R</b><i>X</i>';
+ $('#drawer').innerHTML=`<h4>القائمة</h4><a href="#home" class="${r==='home'?'on':''}">الرئيسية</a>`+pages.map(n=>`<a href="#${n.id}" class="${r===n.id?'on':''}">${e(n.label)}</a>`).join('');
+ $('#foot').textContent=S.foot;
+ $('#loginBtn').textContent=admin?'لوحة التحكم':'تسجيل دخول';
+ const it=D.nav.find(n=>n.id===r&&n.show);
+ if(it)$('#main').innerHTML=`<section><h2>${e(it.label)}</h2>${it.img?`<img class="banner" src="${e(it.img)}" alt="">`:''}${(R[it.type]||R.text)(it)}</section>`;
+ else $('#main').innerHTML=`<div class="hero"${S.bg?` style="background-image:linear-gradient(rgba(4,7,10,.65),rgba(4,7,10,.85)),url('${e(S.bg)}')"`:''}><div>${S.logo?`<img class="biglogo" src="${e(S.logo)}" alt="${e(S.name)}">`:'<div class="big"><b>R</b><i>X</i></div><div class="team">TEAM</div>'}<p>${e(S.tag)}</p></div></div>`;
+}
+function menu(o){$('#drawer').classList.toggle('open',o);$('#ov').classList.toggle('open',o);$('#burger').classList.toggle('x',o)}
+$('#burger').onclick=()=>menu(!$('#drawer').classList.contains('open'));
+$('#ov').onclick=()=>menu(false);
+$('#drawer').onclick=ev=>{if(ev.target.closest('a'))menu(false)};
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+$('#main').addEventListener('click',ev=>{
+ const g=ev.target.closest('[data-g]');if(g){cg=+g.dataset.g;render();return}
+ if(ev.target.id==='sendApp'){const v=[1,2,3,4].map(i=>$('#a'+i).value.trim());if(!v[0]||!v[1])return toast('اكتب الاسم وحساب ديسكورد');D.apps.push({name:v[0],discord:v[1],game:v[2],rank:v[3],date:new Date().toLocaleDateString('ar')});save();toast('تم إرسال طلبك');render()}
+});
+$('#loginBtn').onclick=()=>admin?openAdmin():$('#loginM').classList.add('open');
+$('#closeLogin').onclick=()=>$('#loginM').classList.remove('open');
+$('#doLogin').onclick=()=>{
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value;
+ if(D.accounts.some(a=>a.email.toLowerCase()===em&&a.pass===pw)){admin=true;$('#loginM').classList.remove('open');$('#pw').value='';openAdmin();render()}else toast('البريد أو كلمة المرور غير صحيحة')
+};
+
+/* ---- Admin ---- */
+const G=()=>D.games.map(g=>g.name);
+const S={
+ lead:{t:'الإدارة العليا',f:[['name','الاسم'],['role','المنصب'],['bio','نبذة'],['img','الصورة','img']]},
+ tours:{t:'البطولات',f:[['name','اسم البطولة'],['goal','الهدف'],['wins','الانتصارات','number'],['need','الانتصارات المطلوبة','number'],['img','صورة','img']]},
+ games:{t:'الأقسام (الألعاب)',f:[['name','اسم اللعبة'],['formation','التشكيلة','area'],['img','صورة اللعبة','img']]},
+ players:{t:'اللاعبين',f:[['name','الاسم'],['rank','الرانك'],['game','اللعبة','game'],['img','الصورة','img']]},
+ partners:{t:'الشركاء',f:[['name','الاسم'],['url','الرابط'],['img','الشعار','img']]},
+ store:{t:'المتجر',f:[['name','السلعة'],['desc','الوصف'],['price','السعر'],['pay','طريقة الدفع'],['img','الصورة','img']]},
+ accounts:{t:'حسابات الإدارة',f:[['email','البريد'],['pass','كلمة المرور']]}
+};
+const TABS=[['nav','الصفحات والقوائم'],['set','إعدادات الموقع'],...Object.entries(S).map(([k,v])=>[k,v.t]),['apply','التقديم']];
+function fld(p,l,t,v,o){
+ if(t==='img')return `<label>${l}${v?`<img class="pv" src="${e(v)}"><button class="btn red sm" data-act="rm" data-p="${p}">إزالة الصورة</button>`:''}<input type="file" accept="image/*" data-img="${p}"></label>`;
+ if(t==='area')return `<label class="wide">${l}<textarea data-p="${p}">${e(v)}</textarea></label>`;
+ if(t==='sel')return `<label>${l}<select data-p="${p}">${o.map(([k,x])=>`<option value="${e(k)}" ${k===v?'selected':''}>${e(x)}</option>`).join('')}</select></label>`;
+ if(t==='check')return `<label>${l}<input type="checkbox" data-p="${p}" ${v?'checked':''}></label>`;
+ return `<label>${l}<input type="${t||'text'}" data-p="${p}" value="${e(v)}"></label>`
+}
+const mv=(k,i,n)=>`<div class="acts"><button class="btn sm" data-act="up" data-k="${k}" data-i="${i}" ${i?'':'disabled'}>↑</button><button class="btn sm" data-act="dn" data-k="${k}" data-i="${i}" ${i<n-1?'':'disabled'}>↓</button><button class="btn red sm" data-act="del" data-k="${k}" data-i="${i}">حذف</button></div>`;
+function openAdmin(){$('#admin').classList.add('open');adm()}
+function adm(){
+ $('#side').innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" class="${k===tab?'on':''}">${t}</button>`).join('')+`<button data-t="_h">عرض الموقع</button><button data-t="_x" style="color:#e5484d">خروج</button>`;
+ let h='';
+ if(tab==='nav')h=`<h2>الصفحات والقوائم</h2><p class="mut">كل عنصر هو صفحة مستقلة تظهر في قائمة الثلاث خطوط.</p>`+D.nav.map((n,i)=>`<div class="row">${fld(`nav.${i}.label`,'الاسم','',n.label)}${fld(`nav.${i}.type`,'نوع الصفحة','sel',n.type,Object.entries(TY))}${fld(`nav.${i}.show`,'إظهار','check',n.show)}${fld(`nav.${i}.img`,'صورة الصفحة','img',n.img)}${n.type==='text'?`<label class="wide">محتوى الصفحة (HTML)<textarea data-p="nav.${i}.body">${e(n.body)}</textarea></label>`:''}${mv('nav',i,D.nav.length)}</div>`).join('')+`<button class="btn fill" data-act="add" data-k="nav">إضافة صفحة</button>`;
+ if(tab==='set')h=`<h2>إعدادات الموقع</h2><div class="row">${fld('set.name','اسم الموقع','',D.set.name)}${fld('set.tag','الوصف','area',D.set.tag)}${fld('set.color','اللون الرئيسي','color',D.set.color)}${fld('set.logo','الشعار','img',D.set.logo)}${fld('set.bg','خلفية الصفحة الرئيسية','img',D.set.bg)}${fld('set.foot','نص الفوتر','',D.set.foot)}</div>`;
+ if(tab==='apply')h=`<h2>صفحة التقديم</h2><div class="row">${fld('apply.open','التقديم مفتوح','check',D.apply.open)}${fld('apply.note','ملاحظة تظهر للمتقدمين','area',D.apply.note)}</div><h2>طلبات التقديم</h2>${D.apps.length?D.apps.map((a,i)=>`<div class="row"><b>${e(a.name)}</b><small>${e(a.discord)} — ${e(a.game)} — ${e(a.rank)} — ${e(a.date)}</small>${mv('apps',i,D.apps.length)}</div>`).join(''):empty('لا توجد طلبات.')}`;
+ if(S[tab])h=`<h2>${S[tab].t}</h2>`+D[tab].map((r,i)=>`<div class="row">${S[tab].f.map(([k,l,t])=>fld(`${tab}.${i}.${k}`,l,t,r[k],t==='game'?G().map(x=>[x,x]):undefined)).join('')}${mv(tab,i,D[tab].length)}</div>`).join('')+`<button class="btn fill" data-act="add" data-k="${tab}">إضافة عنصر</button>`;
+ $('#pane').innerHTML=h;
+}
+$('#side').onclick=ev=>{
+ const b=ev.target.closest('[data-t]');if(!b)return;
+ const t=b.dataset.t;
+ if(t==='_h'){$('#admin').classList.remove('open');return}
+ if(t==='_x'){admin=false;$('#admin').classList.remove('open');render();return}
+ tab=t;adm()
+};
+$('#pane').addEventListener('input',ev=>{
+ const el=ev.target,p=el.dataset.p;if(!p)return;
+ let v=el.type==='checkbox'?el.checked:el.value;
+ const a=p.split('.');let o=D;for(let i=0;i<a.length-1;i++)o=o[a[i]];
+ o[a[a.length-1]]=v;save();
+});
+$('#pane').addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.dataset.img){
+   const f=el.files[0];if(!f)return;
+   const r=new FileReader();
+   r.onload=()=>{const p=el.dataset.img,a=p.split('.');let o=D;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=r.result;save();adm()};
+   r.readAsDataURL(f);
+ }
+});
+$('#pane').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ const act=b.dataset.act,k=b.dataset.k,i=+b.dataset.i;
+ if(act==='add'){const o={};if(k==='nav'){o.id='p'+Date.now();o.label='صفحة جديدة';o.type='text';o.show=true;o.body='';o.img=''}else if(k==='accounts'){o.email='';o.pass=''}else S[k].f.forEach(([key])=>o[key]='');D[k].push(o)}
+ if(act==='del'){if(!confirm('حذف؟'))return;D[k].splice(i,1)}
+ if(act==='up'&&i>0){[D[k][i-1],D[k][i]]=[D[k][i],D[k][i-1]]}
+ if(act==='dn'&&i<D[k].length-1){[D[k][i+1],D[k][i]]=[D[k][i],D[k][i+1]]}
+ if(act==='rm'){const a=b.dataset.p.split('.');let o=D;for(let j=0;j<a.length-1;j++)o=o[a[j]];o[a[a.length-1]]=''}
+ save();adm();render()
+});
+
+render();
+</script>
+</body>
+</html>
